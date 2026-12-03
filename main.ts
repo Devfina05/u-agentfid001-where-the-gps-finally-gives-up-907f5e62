@@ -62,6 +62,8 @@ function main(): void {
       `read-back mismatch: checked ${chars} characters, file holds ${countChars(written)}`,
     );
   }
+  const bytes = Buffer.byteLength(written, "utf8");
+  console.log(`read-back OK: ${bytes} bytes on disk`);
 
   console.log(`wrote ${outPath}: ${chars} characters, 1 line — gate OK`);
   console.log(ENTRY);
